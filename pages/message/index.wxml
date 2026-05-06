@@ -8,6 +8,14 @@
   refresher-triggered="{{ loading }}"
   bindrefresherrefresh="getMessageList"
 >
+  <view class="notice-cell" bindtap="onNoticeTap">
+    <view class="notice-cell__head">
+      <text class="notice-cell__tag">置顶公告</text>
+      <text class="notice-cell__title">{{notice.title}}</text>
+    </view>
+    <text class="notice-cell__content">{{notice.content}}</text>
+  </view>
+
   <t-cell
     wx:for="{{ messageList }}"
     wx:key="index"

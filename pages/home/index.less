@@ -1,39 +1,186 @@
-@import '/variable.less';
-
-@home-tab-item-height: 96rpx;
-
-.home-container {
-  height: calc(100vh - @tab-bar-height);
-
-  .home-content {
-    height: calc(100% - @nav-bar-height);
-  }
-
-  .t-tabs {
-    --td-tab-item-tag-height: @home-tab-item-height;
-    --td-tab-font-size: @font-size-small;
-    width: 100%;
-    height: 100%;
-
-    &__content {
-      height: calc(100% - @home-tab-item-height);
-      overflow: auto;
-      background-color: @bg-color;
-    }
-  }
-
-  .home-card-list {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 24rpx 12rpx;
-    padding: 24rpx;
-    background-color: @bg-color;
-  }
+.home-page {
+  min-height: 100vh;
+  padding: 52rpx 32rpx 176rpx;
+  box-sizing: border-box;
+  background: linear-gradient(180deg, #f4f9ff 0%, #ffffff 54%);
 }
 
-.home-release {
-  position: fixed;
-  bottom: 208rpx;
-  right: 32rpx;
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 40rpx;
+  margin-bottom: 38rpx;
+}
+
+.title {
+  color: #16314d;
+  font-size: 60rpx;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.subtitle {
+  margin-top: 14rpx;
+  color: #5d738a;
+  font-size: 26rpx;
+}
+
+.meal-tabs {
+  display: flex;
+  gap: 18rpx;
+}
+
+.meal-btn {
+  flex: 1;
+  height: 76rpx;
+  line-height: 76rpx;
+  text-align: center;
+  border-radius: 999rpx;
+  border: 2rpx solid #dbe9ff;
+  background: #ffffff;
+  color: #4b6f93;
+  font-size: 28rpx;
+  font-weight: 600;
+  transform: scale(1);
+  transition: transform 0.12s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.meal-btn--active {
+  color: #ffffff;
+  border-color: #5a9dff;
+  background: linear-gradient(135deg, #6ab8ff, #4b86ff);
+  box-shadow: 0 8rpx 18rpx rgba(74, 126, 255, 0.34);
+}
+
+.random-btn {
+  margin: 34rpx auto 0;
+  width: 300rpx;
+  height: 300rpx;
+  line-height: 1.35;
+  border-radius: 50%;
+  border: 0;
+  color: #ffffff;
+  font-size: 38rpx;
+  font-weight: 700;
+  letter-spacing: 1rpx;
+  background: linear-gradient(135deg, #ff7ec8, #ff9a62);
+  box-shadow: 0 12rpx 26rpx rgba(255, 140, 110, 0.34);
+  transform: translateY(0);
+  transition: transform 0.45s ease, width 0.45s ease, height 0.45s ease, font-size 0.45s ease, box-shadow 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 30rpx;
+  text-align: center;
+}
+
+.random-btn--centered {
+  width: 360rpx;
+  height: 360rpx;
+  font-size: 44rpx;
+  transform: translateY(var(--center-shift));
+  box-shadow: 0 14rpx 30rpx rgba(255, 140, 110, 0.36);
+}
+
+.random-btn--docked {
+  width: 196rpx;
+  height: 196rpx;
+  font-size: 30rpx;
+  transform: translateY(0);
+  box-shadow: 0 10rpx 20rpx rgba(255, 140, 110, 0.28);
+}
+
+.result {
+  margin-top: 36rpx;
+  padding: 28rpx;
+  border-radius: 24rpx;
+  background: #ffffff;
+  box-shadow: 0 10rpx 28rpx rgba(24, 67, 112, 0.08);
+}
+
+.result-head {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.result-tag {
+  align-self: flex-start;
+  display: inline-block;
+  padding: 8rpx 16rpx;
+  border-radius: 999rpx;
+  color: #2f5f96;
+  font-size: 22rpx;
+  background: #e9f3ff;
+}
+
+.result-name {
+  color: #142f4b;
+  font-size: 40rpx;
+  font-weight: 700;
+}
+
+.result-desc {
+  color: #5c738a;
+  font-size: 26rpx;
+  line-height: 1.55;
+}
+
+.dish-name {
+  margin-top: 6rpx;
+  color: #1f4f83;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.dish-desc {
+  color: #5c738a;
+  font-size: 24rpx;
+  line-height: 1.5;
+}
+
+.food-swiper {
+  width: 100%;
+  height: 380rpx;
+  margin-top: 22rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+
+.food-image {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.shuffle-btn {
+  margin-top: 24rpx;
+  height: 86rpx;
+  line-height: 86rpx;
+  border-radius: 20rpx;
+  border: 2rpx solid #dceaff;
+  color: #2f5f96;
+  background: #f6fbff;
+  font-size: 30rpx;
+  font-weight: 600;
+  transform: scale(1);
+  transition: transform 0.12s ease, background-color 0.2s ease;
+}
+
+.is-pressed {
+  transform: scale(0.96);
+}
+
+.random-btn::after,
+.shuffle-btn::after {
+  border: none;
+}
+
+button[disabled] {
+  opacity: 0.68;
+}
+
+.meal-tabs.is-disabled .meal-btn {
+  opacity: 0.68;
 }

@@ -7,12 +7,12 @@ Component({
     list: [
       {
         icon: 'home',
-        value: 'index',
+        value: 'home',
         label: '首页',
       },
       {
         icon: 'chat',
-        value: 'notice',
+        value: 'message',
         label: '消息',
       },
       {
@@ -46,7 +46,10 @@ Component({
   methods: {
     handleChange(e) {
       const { value } = e.detail;
-      wx.switchTab({ url: `/pages/${value}/index` });
+      this.setData({ value });
+      wx.switchTab({
+        url: `/pages/${value}/index`,
+      });
     },
 
     /** 设置未读消息数量 */

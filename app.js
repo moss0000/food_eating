@@ -12,9 +12,7 @@ App({
   onLaunch() {
     const updateManager = wx.getUpdateManager();
 
-    updateManager.onCheckForUpdate((res) => {
-      // console.log(res.hasUpdate)
-    });
+    updateManager.onCheckForUpdate(() => {});
 
     updateManager.onUpdateReady(() => {
       wx.showModal({

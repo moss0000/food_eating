@@ -46,6 +46,13 @@ Page({
   },
 
   async onShow() {
+    const tabBar = this.getTabBar && this.getTabBar();
+    if (tabBar) {
+      tabBar.setData({
+        value: 'my',
+      });
+    }
+
     const Token = wx.getStorageSync('access_token');
     const personalInfo = await this.getPersonalInfo();
 

@@ -10,6 +10,10 @@ Page({
   data: {
     messageList: [], // 完整消息列表 { userId, name, avatar, messages }
     loading: true, // 是否正在加载（用于下拉刷新）
+    notice: {
+      title: '公告',
+      content: '农大Eating 已上线测试，餐品图片请使用有版权素材，欢迎通过“我的-设置”反馈建议。',
+    },
   },
 
   /** 生命周期函数--监听页面加载 */
@@ -39,6 +43,12 @@ Page({
 
   /** 生命周期函数--监听页面显示 */
   onShow() {
+    const tabBar = this.getTabBar && this.getTabBar();
+    if (tabBar) {
+      tabBar.setData({
+        value: 'message',
+      });
+    }
     currentUser = null;
   },
 
@@ -56,6 +66,14 @@ Page({
 
   /** 用户点击右上角分享 */
   onShareAppMessage() {},
+
+  onNoticeTap() {
+    wx.showModal({
+      title: this.data.notice.title,
+      content: this.data.notice.content,
+      showCancel: false,
+    });
+  },
 
   /** 获取完整消息列表 */
   getMessageList() {

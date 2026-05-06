@@ -14,7 +14,7 @@ Component({
     sidebar: [
       {
         title: '首页',
-        url: 'pages/home/index',
+        url: '',
         isSidebar: true,
       },
       {

@@ -1,48 +1,79 @@
-<nav nav-type="search" />
-<view class="home-container">
-  <view class="home-content">
-    <t-tabs defaultValue="recommend">
-      <t-tab-panel label="推荐" value="recommend">
-        <t-pull-down-refresh
-          value="{{enable}}"
-          bind:refresh="onRefresh"
-          loadingTexts="{{['下拉刷新', '松手刷新', '正在刷新', '刷新完成']}}"
-        >
-          <view class="home-card-list">
-            <t-swiper
-              list="{{swiperList}}"
-              navigation="{{ { type: 'dots-bar' } }}"
-              height="488rpx"
-              style="width: 340rpx"
-            />
-            <card
-              wx:for="{{cardInfo}}"
-              wx:key="index"
-              desc="{{item.desc}}"
-              url="{{item.url}}"
-              tags="{{item.tags}}"
-            />
-          </view>
-        </t-pull-down-refresh>
-      </t-tab-panel>
-      <t-tab-panel label="我的关注" value="follow">
-        <view class="home-card-list">
-          <card
-            wx:for="{{focusCardInfo}}"
-            wx:key="index"
-            desc="{{item.desc}}"
-            url="{{item.url}}"
-            tags="{{item.tags}}"
-          />
-        </view>
-      </t-tab-panel>
-    </t-tabs>
+<view class="home-page">
+  <view class="hero">
+    <text class="title">今天吃什么？</text>
+    <text class="subtitle">早餐 / 午餐 / 晚餐，随机帮你做决定</text>
+  </view>
+
+  <view class="meal-tabs {{isSelecting ? 'is-disabled' : ''}}">
+    <view
+      class="meal-btn meal-btn--breakfast {{currentMeal === 'breakfast' ? 'meal-btn--active' : ''}} {{activeButton === 'breakfast' ? 'is-pressed' : ''}}"
+      data-meal="breakfast"
+      data-btn="breakfast"
+      bindtap="onMealTap"
+      bindtouchstart="onPressIn"
+      bindtouchend="onPressOut"
+      bindtouchcancel="onPressOut"
+    >
+      早餐
+    </view>
+    <view
+      class="meal-btn meal-btn--lunch {{currentMeal === 'lunch' ? 'meal-btn--active' : ''}} {{activeButton === 'lunch' ? 'is-pressed' : ''}}"
+      data-meal="lunch"
+      data-btn="lunch"
+      bindtap="onMealTap"
+      bindtouchstart="onPressIn"
+      bindtouchend="onPressOut"
+      bindtouchcancel="onPressOut"
+    >
+      午餐
+    </view>
+    <view
+      class="meal-btn meal-btn--dinner {{currentMeal === 'dinner' ? 'meal-btn--active' : ''}} {{activeButton === 'dinner' ? 'is-pressed' : ''}}"
+      data-meal="dinner"
+      data-btn="dinner"
+      bindtap="onMealTap"
+      bindtouchstart="onPressIn"
+      bindtouchend="onPressOut"
+      bindtouchcancel="onPressOut"
+    >
+      晚餐
+    </view>
+  </view>
+
+  <button
+    class="random-btn {{hasPicked ? 'random-btn--docked' : 'random-btn--centered'}}"
+    style="--center-shift: {{centerShiftPx}}px;"
+    disabled="{{isSelecting}}"
+    bindtap="onRandomTap"
+  >
+    随机选一家
+  </button>
+
+  <view class="result" wx:if="{{showResult && currentShop && currentDish}}">
+    <view class="result-head">
+      <text class="result-tag">{{currentMealLabel}}推荐</text>
+      <text class="result-name">{{currentShop.name}}</text>
+      <text class="result-desc">{{currentShop.desc}}</text>
+      <text class="dish-name">推荐菜：{{currentDish.name}}</text>
+      <text class="dish-desc">{{currentDish.desc}}</text>
+    </view>
+
+    <swiper class="food-swiper" indicator-dots circular autoplay interval="2800" duration="380">
+      <swiper-item wx:for="{{currentDish.images}}" wx:key="index">
+        <image class="food-image" src="{{item}}" mode="aspectFill" lazy-load />
+      </swiper-item>
+    </swiper>
+
+    <button
+      class="shuffle-btn {{activeButton === 'shuffle' ? 'is-pressed' : ''}}"
+      data-btn="shuffle"
+      disabled="{{isSelecting}}"
+      bindtap="onShuffleTap"
+      bindtouchstart="onPressIn"
+      bindtouchend="onPressOut"
+      bindtouchcancel="onPressOut"
+    >
+      换一个
+    </button>
   </view>
 </view>
-
-<view class="home-release">
-  <t-button theme="primary" size="large" icon="add" shape="round" bindtap="goRelease">
-    发布
-  </t-button>
-</view>
-<t-message id="t-message" />
